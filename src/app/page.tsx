@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { BackToTopButton } from "~/components/back-to-top-button";
 import { NavigationHeader } from "~/components/navigation-header";
 import { SiteFooter } from "~/components/site-footer";
+import { TenuVaultPromo } from "~/components/tenuvault-promo";
 import { getSiteStats } from "~/lib/site-stats";
 import { Compliance } from "./_landing/compliance";
 import { faqs } from "./_landing/content";
@@ -113,6 +114,9 @@ export default async function Page() {
         <HowItWorks />
         <ReportShowcase />
         <Compliance />
+        <div className="mx-auto max-w-6xl px-5 pb-24 sm:px-8 sm:pb-28 lg:px-10">
+          <TenuVaultPromo placement="homepage" />
+        </div>
         <Security />
         <Editions />
         <Faq />

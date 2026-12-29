@@ -9,6 +9,7 @@ import {
   Loader2,
   X,
 } from "lucide-react";
+import { TenuVaultPromo } from "~/components/tenuvault-promo";
 import { Button } from "~/components/ui/button";
 
 export type ExportFormat = "pdf-detailed" | "docx";
@@ -200,6 +201,13 @@ export function ExportModal({
     if (index === currentStage && isExporting) return "active";
     return "pending";
   };
+
+  const cleanExport =
+    exportComplete &&
+    !isExporting &&
+    !exportError &&
+    exportErrors.length === 0 &&
+    config.collectionWarningCount === 0;
 
   return (
     <div
@@ -399,9 +407,9 @@ export function ExportModal({
           )}
 
           {exportComplete && (
-            <div className="py-5 text-center sm:py-7">
+            <div className="pb-5 text-center">
               <div
-                className={`mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full ${
+                className={`mx-auto mb-3 flex size-14 items-center justify-center rounded-full ${
                   exportErrors.length > 0 ? "bg-amber-50" : "bg-teal-50"
                 }`}
               >
@@ -416,7 +424,7 @@ export function ExportModal({
                   ? "Export completed with warnings"
                   : "Export complete"}
               </h3>
-              <p className="text-petrol-600 mb-6 text-sm">
+              <p className="text-petrol-600 mb-3 text-sm">
                 {exportStats ? (
                   <>
                     Successfully exported {exportStats.successful} of{" "}
@@ -467,27 +475,27 @@ export function ExportModal({
                 </div>
               )}
 
-              {/* Summary Stats */}
-              <div className="border-petrol-950/6 bg-surface mb-6 inline-block rounded-2xl border p-4 sm:p-5">
-                <div className="text-left">
-                  <div className="text-petrol-600 mb-3 text-[10px] font-bold tracking-[0.14em] uppercase">
-                    Exported policy types
-                  </div>
-                  <div className="space-y-2">
-                    {config.policyTypes.map((type, index) => (
-                      <div
-                        key={index}
-                        className="text-petrol-700 flex items-center gap-2 text-sm"
-                      >
-                        <CheckCircle2 className="h-4 w-4 text-teal-700" />
-                        <span>
-                          {type.name}: <strong>{type.count}</strong>
-                        </span>
-                      </div>
-                    ))}
-                  </div>
+              <details
+                open={!cleanExport}
+                className="text-petrol-700 mx-auto mb-3 w-fit max-w-full text-left text-sm"
+              >
+                <summary className="cursor-pointer rounded-lg px-3 py-2 font-semibold hover:bg-teal-50 focus-visible:ring-2 focus-visible:ring-teal-600">
+                  Exported policy types ({config.policyTypes.length})
+                </summary>
+                <div className="bg-surface space-y-2 rounded-xl p-4">
+                  {config.policyTypes.map((type, index) => (
+                    <div
+                      key={index}
+                      className="text-petrol-700 flex items-center gap-2 text-sm"
+                    >
+                      <CheckCircle2 className="h-4 w-4 text-teal-700" />
+                      <span>
+                        {type.name}: <strong>{type.count}</strong>
+                      </span>
+                    </div>
+                  ))}
                 </div>
-              </div>
+              </details>
 
               <p className="text-petrol-600 text-xs leading-5">
                 Your download should start automatically. If not, check your
@@ -495,6 +503,7 @@ export function ExportModal({
               </p>
             </div>
           )}
+          {cleanExport && <TenuVaultPromo placement="export" />}
         </div>
 
         {/* Footer */}
